@@ -20,6 +20,16 @@ if (!prefersReducedMotion && supportsIntersectionObserver) {
   );
 
   revealElements.forEach((el) => observer.observe(el));
+
+  // Safety fallback: if elements haven't revealed after 3s (slow mobile),
+  // force them visible to prevent blank page.
+  setTimeout(() => {
+    revealElements.forEach((el) => {
+      if (!el.classList.contains("show")) {
+        el.classList.add("show");
+      }
+    });
+  }, 3000);
 } else {
   // Keep content visible when motion is reduced or feature support is missing.
   revealElements.forEach((el) => el.classList.add("show"));
